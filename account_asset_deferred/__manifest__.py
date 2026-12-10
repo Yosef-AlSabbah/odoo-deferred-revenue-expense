@@ -6,7 +6,7 @@
     "version": "18.0.1.0.0",
     "category": "Accounting/Accounting",
     "author": "Yousef Al Sabbah",
-    "website": "https://github.com/Yosef-AlSabbah/odoo-addons",
+    "website": "https://github.com/Yosef-AlSabbah/odoo-deferred-revenue-expense",
     "license": "Other OSI approved licence",
     "maintainer": "Yousef Al Sabbah",
     "depends": ["account_asset"],

@@ -1,13 +1,15 @@
 <p align="center">
-  <img src="account_asset_deferred/static/description/icon.png" alt="Deferred Revenues and Expenses" width="80" height="80">
+  <img src="account_asset_deferred/static/description/banner.png" alt="Deferred Revenues and Expenses for Odoo: Odoo 16's deferred models, back on Odoo 18+" width="100%">
 </p>
 
-<h1 align="center">Yousef Al Sabbah's Odoo addons</h1>
+<h1 align="center">Deferred Revenues and Expenses for Odoo</h1>
 
-<p align="center">Free Odoo apps for accountants and Odoo partners: small, tested, documented.</p>
+<p align="center"><b>Odoo 16's Deferred Expense Models and Deferred Revenue Models, back on Odoo 18 and 19.</b><br>
+Post a bill on a prepaid account and its deferred expense, with its monthly schedule, is created by itself.</p>
 
 <p align="center">
   <img alt="Odoo 18.0 | 19.0" src="https://img.shields.io/badge/Odoo-18.0%20%7C%2019.0-714B67">
+  <img alt="Odoo Enterprise" src="https://img.shields.io/badge/edition-Enterprise-875A7B">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-4A2F43"></a>
   <img alt="Price: free" src="https://img.shields.io/badge/price-free-2F6B4F">
   <img alt="Languages: English, Arabic" src="https://img.shields.io/badge/languages-English%20%7C%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-5E5560">
@@ -16,36 +18,43 @@
 </p>
 
 > [!NOTE]
-> **Free software, MIT licence.** Use, change, publish and sell these modules, also commercially, as long as the
-> copyright notice and the credits to Yousef Al Sabbah stay with them ([LICENSE](LICENSE), [COPYRIGHT](COPYRIGHT)).
+> **Free software, MIT licence.** Use, change, publish and sell it, also commercially, as long as the copyright
+> notice and the credits to Yousef Al Sabbah stay with it ([LICENSE](LICENSE), [COPYRIGHT](COPYRIGHT)).
+
+## What you get
+
+| | |
+| :--- | :--- |
+| **Deferred Expense Models** and **Deferred Revenue Models** | under *Configuration › Management*, next to Asset Models, as in Odoo 16 |
+| **Deferred Expenses** and **Deferred Revenues** | created from bills and invoices on prepaid and deferred revenue accounts, each with its monthly Expense Board or Revenue Board |
+| **Odoo 16 behaviour** | the same forms, labels, chatter messages, buttons, re-evaluation and closing; assets stay assets |
+| **Tested** | the app's own tests, and Odoo's Assets tests still pass with it installed |
+| **Languages** | English and Arabic |
+
+<p align="center">
+  <img src="account_asset_deferred/static/description/screenshots/menu.png" alt="Configuration › Management: Asset, Deferred Revenue and Deferred Expense Models" width="49%">
+  <img src="account_asset_deferred/static/description/screenshots/board.png" alt="A deferred expense from a 24,000.00 insurance bill, 2,000.00 a month on its Expense Board" width="49%">
+</p>
 
 ## Contents
 
-1. [The apps](#the-apps)
-2. [Installing](#installing)
-3. [Deferred Revenues and Expenses](#deferred-revenues-and-expenses)
-4. [How this code is organised](#how-this-code-is-organised)
-5. [Code style](#code-style)
-6. [Versions](#versions)
-
-## The apps
-
-| App | Technical name | Adds | Needs |
-| :--- | :--- | :--- | :--- |
-| **Deferred Revenues and Expenses** | `account_asset_deferred` | Odoo 16's **Deferred Expense Models**, **Deferred Revenue Models**, **Deferred Expenses** and **Deferred Revenues**, created from bills and invoices on prepaid and deferred revenue accounts | Assets (Odoo Enterprise) |
-
-The interface is available in English and Arabic.
+1. [Installing](#installing)
+2. [How it works](#how-it-works)
+3. [How this code is organised](#how-this-code-is-organised)
+4. [Code style](#code-style)
+5. [Versions](#versions)
 
 ## Installing
 
-Put the folders of the branch matching your Odoo version (for example `19.0`) in an add-ons path, update the apps
-list and install them.
+Technical name: `account_asset_deferred`. It needs Odoo Enterprise's Assets app (`account_asset`). Put the folder
+from the branch matching your Odoo version in an add-ons path, update the apps list and install
+**Deferred Revenues and Expenses**.
 
 ```bash
-git clone -b 19.0 https://github.com/Yosef-AlSabbah/odoo-addons.git
+git clone -b 19.0 https://github.com/Yosef-AlSabbah/odoo-deferred-revenue-expense.git
 ```
 
-## Deferred Revenues and Expenses
+## How it works
 
 **The problem.** Up to Odoo 16, accountants kept a **Deferred Expense Model** for each kind of prepaid cost
 (insurance, rent, licences) and a **Deferred Revenue Model** for each kind of unearned income, under *Accounting ›
