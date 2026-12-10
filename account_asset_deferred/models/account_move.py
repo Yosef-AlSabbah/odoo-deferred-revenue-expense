@@ -41,7 +41,7 @@ class AccountMove(models.Model):
             asset = move.asset_id or move.reversed_entry_id.asset_id
             if asset.asset_type == "sale":
                 lines = move.line_ids.filtered(
-                    lambda line: line.account_id.internal_group == "income"
+                    lambda line, asset=asset: line.account_id.internal_group == "income"
                     or line.account_id == asset.account_depreciation_expense_id
                 )
                 move.depreciation_value = -sum(lines.mapped("balance"))
