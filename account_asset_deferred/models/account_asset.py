@@ -86,7 +86,7 @@ class AccountAsset(models.Model):
         """
         deferred = self.filtered(lambda asset: asset.asset_type in ("expense", "sale"))
         for kind in ("expense", "sale"):
-            records = deferred.filtered(lambda asset: asset.asset_type == kind)
+            records = deferred.filtered(lambda asset, kind=kind: asset.asset_type == kind)
             if records:
                 super(AccountAsset, records.with_context(asset_deferred_kind=kind)).validate()
         if self - deferred:
