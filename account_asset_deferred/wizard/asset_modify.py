@@ -1,4 +1,4 @@
-# Part of Yousef Al Sabbah's Odoo addons. MIT licence: see the LICENSE file for full copyright and licensing details.
+# Part of Yousef M. Y. Al Sabbah's Odoo addons. MIT licence: see the LICENSE file for details.
 """Modifying a deferred expense or revenue (asset.modify): only Re-evaluate, as in Odoo 16."""
 
 from odoo import _, models

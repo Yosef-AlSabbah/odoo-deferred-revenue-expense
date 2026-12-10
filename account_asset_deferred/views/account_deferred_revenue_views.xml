@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Part of Yousef Al Sabbah's Odoo addons. MIT licence: see the LICENSE file for full copyright and licensing details. -->
+<!-- Part of Yousef M. Y. Al Sabbah's Odoo addons. MIT licence: see the LICENSE file for details. -->
 <odoo>
 
     <!-- Deferred revenues and their models, as Odoo 16 showed them (account_asset, account_deferred_revenue.xml). -->

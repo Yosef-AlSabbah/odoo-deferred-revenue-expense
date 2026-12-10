@@ -1,4 +1,4 @@
-# Part of Yousef Al Sabbah's Odoo addons. MIT licence: see the LICENSE file for full copyright and licensing details.
+# Part of Yousef M. Y. Al Sabbah's Odoo addons. MIT licence: see the LICENSE file for details.
 """Deferred expenses and deferred revenues created from bills and invoices through their models, their entries,
 their closing, and their separation from assets (menus, report, modification)."""
 

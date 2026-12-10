@@ -1,4 +1,4 @@
-# Part of Yousef Al Sabbah's Odoo addons. MIT licence: see the LICENSE file for full copyright and licensing details.
+# Part of Yousef M. Y. Al Sabbah's Odoo addons. MIT licence: see the LICENSE file for details.
 """Which accounts create deferred revenues and deferred expenses (account.account).
 
 As in Odoo 16, the type of the account decides what a journal item on it creates when the account automates it

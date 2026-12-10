@@ -1,4 +1,4 @@
-# Part of Yousef Al Sabbah's Odoo addons. MIT licence: see the LICENSE file for full copyright and licensing details.
+# Part of Yousef M. Y. Al Sabbah's Odoo addons. MIT licence: see the LICENSE file for details.
 """Keep deferred expenses and revenues out of the Depreciation Schedule, as Odoo 16 did (assets only)."""
 
 from odoo import models

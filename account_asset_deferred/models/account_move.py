@@ -1,4 +1,4 @@
-# Part of Yousef Al Sabbah's Odoo addons. MIT licence: see the LICENSE file for full copyright and licensing details.
+# Part of Yousef M. Y. Al Sabbah's Odoo addons. MIT licence: see the LICENSE file for details.
 """Entries of deferred revenues and deferred expenses (account.move), as in Odoo 16.
 
 A deferred revenue recognises a credit: its entries move the amount from the Deferred Revenue Account (debit) to the
