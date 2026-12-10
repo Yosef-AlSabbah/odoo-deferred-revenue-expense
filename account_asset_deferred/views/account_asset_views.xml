@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Part of Yousef Al Sabbah's Odoo addons. MIT licence: see the LICENSE file for full copyright and licensing details. -->
+<odoo>
+
+    <!-- Assets and Asset Models show assets only, as in Odoo 16; deferrals have their own menus. -->
+    <record model="ir.actions.act_window" id="account_asset.action_account_asset_form">
+        <field name="domain">[('asset_type', '=', 'purchase'), ('state', '!=', 'model'), ('parent_id', '=', False)]</field>
+        <field name="context">{'asset_type': 'purchase', 'default_asset_type': 'purchase'}</field>
+    </record>
+
+    <record model="ir.actions.act_window" id="account_asset.action_account_asset_model_form">
+        <field name="domain">[('asset_type', '=', 'purchase'), ('state', '=', 'model')]</field>
+        <field name="context">{'asset_type': 'purchase', 'default_asset_type': 'purchase', 'default_state': 'model'}</field>
+    </record>
+
+    <!-- The asset form's model only lists asset models. -->
+    <record id="view_account_asset_form" model="ir.ui.view">
+        <field name="name">account.asset.form.asset.type</field>
+        <field name="model">account.asset</field>
+        <field name="inherit_id" ref="account_asset.view_account_asset_form"/>
+        <field name="arch" type="xml">
+            <field name="model_id" position="attributes">
+                <attribute name="domain">[('state', '=', 'model'), ('asset_type', '=', asset_type)]</attribute>
+            </field>
+            <xpath expr="/form" position="inside">
+                <field name="asset_type" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+
+    <!-- Odoo 16 grouped the asset and deferral models under Configuration > Management. -->
+    <menuitem id="menu_finance_config_management" name="Management" parent="account.menu_finance_configuration" sequence="15" groups="account.group_account_readonly"/>
+    <record id="account_asset.menu_action_account_asset_model_form" model="ir.ui.menu">
+        <field name="parent_id" ref="menu_finance_config_management"/>
+        <field name="sequence">10</field>
+    </record>
+
+</odoo>

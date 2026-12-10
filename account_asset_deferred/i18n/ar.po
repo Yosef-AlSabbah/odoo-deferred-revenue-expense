@@ -1,0 +1,557 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_asset_deferred
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 10:45+0000\n"
+"PO-Revision-Date: 2026-12-10 10:45+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+#. module: account_asset_deferred
+#. odoo-python
+#: code:addons/account_asset_deferred/models/account_asset.py:0
+msgid "%(kind)s created from invoice: %(link)s"
+msgstr "%(kind)s تم إنشاؤه من الفاتورة: %(link)s"
+
+#. module: account_asset_deferred
+#. odoo-python
+#: code:addons/account_asset_deferred/models/account_move.py:0
+msgid "A deferred expense has been created for this move:"
+msgstr "تم إنشاء نفقة مؤجلة لهذه الحركة: "
+
+#. module: account_asset_deferred
+#. odoo-python
+#: code:addons/account_asset_deferred/models/account_move.py:0
+msgid "A deferred revenue has been created for this move:"
+msgstr "تم إنشاء إيرادات مؤجلة لهذه الحركة: "
+
+#. module: account_asset_deferred
+#: model:ir.model,name:account_asset_deferred.model_account_account
+msgid "Account"
+msgstr "الحساب "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_expense_form
+msgid "Account used to recognize the expense"
+msgstr "الحساب المُستَخدم لتمييز النفقة "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_revenue_form
+msgid "Account used to recognize the revenue"
+msgstr "الحساب المُستَخدم لتمييز الإيرادات "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_expense_form
+msgid "Account used to record the deferred expense"
+msgstr "الحساب المُستخدم لتسجيل النفقة المؤجلة "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_revenue_form
+msgid "Account used to record the deferred income"
+msgstr "الحساب المُستَخدم لتسجيل الدخل المؤجل "
+
+#. module: account_asset_deferred
+#. odoo-python
+#: code:addons/account_asset_deferred/models/account_move.py:0
+msgid "An asset has been created for this move:"
+msgstr "تم إنشاء أصل لهذه الحركة: "
+
+#. module: account_asset_deferred
+#: model:ir.model.fields.selection,name:account_asset_deferred.selection__account_account__asset_type__purchase
+msgid "Asset"
+msgstr "الأصل"
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_form_asset_inherit
+msgid "Asset Options"
+msgstr "خيارات الأصل "
+
+#. module: account_asset_deferred
+#: model:ir.model.fields,field_description:account_asset_deferred.field_account_account__asset_type
+#: model:ir.model.fields,field_description:account_asset_deferred.field_account_asset__asset_type
+msgid "Asset Type"
+msgstr "نوع الأصل"
+
+#. module: account_asset_deferred
+#. odoo-python
+#: code:addons/account_asset_deferred/models/account_asset.py:0
+msgid "Asset created"
+msgstr "تم إنشاء الأصل"
+
+#. module: account_asset_deferred
+#. odoo-python
+#: code:addons/account_asset_deferred/models/account_asset.py:0
+msgid "Asset created from invoice: %s"
+msgstr "الأصل الذي تم إنشاؤه من الفاتورة: %s"
+
+#. module: account_asset_deferred
+#: model:ir.model,name:account_asset_deferred.model_account_asset
+msgid "Asset/Revenue Recognition"
+msgstr "إثبات الأصل/الإيرادات "
+
+#. module: account_asset_deferred
+#: model:ir.model.fields,help:account_asset_deferred.field_account_asset__asset_type
+msgid ""
+"Asset: depreciated over its life. Deferred Expense: a prepaid amount "
+"recognised as an expense over time. Revenue Recognition: an amount received "
+"in advance recognised as revenue over time."
+msgstr ""
+"الأصل: يُستهلك على مدى عمره. المصروف المؤجل: مبلغ مدفوع مقدمًا يُثبت كمصروف "
+"على مدى فترة. إثبات الإيراد: مبلغ مقبوض مقدمًا يُثبت كإيراد على مدى فترة."
+
+#. module: account_asset_deferred
+#: model:ir.model,name:account_asset_deferred.model_account_asset_report_handler
+msgid "Assets Report Custom Handler"
+msgstr "المعالج المخصص لتقارير الأصل"
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_form_asset_inherit
+msgid "Automate Deferred Expense"
+msgstr "أتمتة النفقة المؤجلة "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_form_asset_inherit
+msgid "Automate Deferred Revenue"
+msgstr "أتمتة الإيرادات المؤجلة "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_expense_form
+msgid "Compute Expense"
+msgstr "احتساب النفقات "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_revenue_form
+msgid "Compute Revenue"
+msgstr "احتساب الإيرادات "
+
+#. module: account_asset_deferred
+#: model_terms:ir.actions.act_window,help:account_asset_deferred.action_account_expense_form
+msgid "Create new deferred expense"
+msgstr "إنشاء نفقة مؤجلة جديدة "
+
+#. module: account_asset_deferred
+#: model_terms:ir.actions.act_window,help:account_asset_deferred.action_account_expense_model_form
+msgid "Create new deferred expense model"
+msgstr "إنشاء نموذج نفقة مؤجلة جديدة "
+
+#. module: account_asset_deferred
+#: model_terms:ir.actions.act_window,help:account_asset_deferred.action_account_revenue_form
+msgid "Create new deferred revenue"
+msgstr "إنشاء إيراد مؤجل جديد "
+
+#. module: account_asset_deferred
+#: model_terms:ir.actions.act_window,help:account_asset_deferred.action_account_revenue_model_form
+msgid "Create new deferred revenue model"
+msgstr "إنشاء نموذج إيراد مؤجل جديد "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_expense_form
+msgid "Cumulative Expense"
+msgstr "النفقات التراكمية "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_revenue_form
+msgid "Cumulative Revenue"
+msgstr "الإيرادات التراكمية "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_move_form_asset_inherit
+msgid "Def. Expenses"
+msgstr "النفقات المؤجلة "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_move_form_asset_inherit
+msgid "Def. Revenues"
+msgstr "الإيرادات المؤجلة "
+
+#. module: account_asset_deferred
+#. odoo-python
+#: code:addons/account_asset_deferred/models/account_asset.py:0
+#: model:ir.model.fields.selection,name:account_asset_deferred.selection__account_account__asset_type__expense
+#: model:ir.model.fields.selection,name:account_asset_deferred.selection__account_asset__asset_type__expense
+msgid "Deferred Expense"
+msgstr "النفقات المؤجلة "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_expense_form
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_model_expense_tree
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_expense_model_search
+msgid "Deferred Expense Account"
+msgstr "حساب النفقات المؤجلة "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_expense_form
+msgid "Deferred Expense Amount"
+msgstr "مبلغ النفقات المؤجلة "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_expense_form
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_expense_model_search
+msgid "Deferred Expense Model"
+msgstr "نموذج النفقات المؤجلة "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_expense_form
+msgid "Deferred Expense Model name"
+msgstr "اسم نموذج النفقات المؤجلة "
+
+#. module: account_asset_deferred
+#: model:ir.actions.act_window,name:account_asset_deferred.action_account_expense_model_form
+#: model:ir.ui.menu,name:account_asset_deferred.menu_action_account_expense_model_recognition
+msgid "Deferred Expense Models"
+msgstr "نماذج النفقات المؤجلة "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_form_asset_inherit
+msgid "Deferred Expense Options"
+msgstr "خيارات النفقات المؤجلة "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_expense_form
+msgid "Deferred Expense name"
+msgstr "اسم النفقات المؤجلة "
+
+#. module: account_asset_deferred
+#: model:ir.actions.act_window,name:account_asset_deferred.action_account_expense_form
+#: model:ir.ui.menu,name:account_asset_deferred.menu_action_account_expense_recognition
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_expense_tree
+msgid "Deferred Expenses"
+msgstr "النفقات المؤجلة "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_model_expense_tree
+msgid "Deferred Expenses Models"
+msgstr "نماذج النفقات المؤجلة "
+
+#. module: account_asset_deferred
+#. odoo-python
+#: code:addons/account_asset_deferred/models/account_asset.py:0
+#: model:ir.model.fields.selection,name:account_asset_deferred.selection__account_account__asset_type__sale
+msgid "Deferred Revenue"
+msgstr "الإيرادات المؤجلة "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_model_sale_tree
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_revenue_form
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_revenue_model_search
+msgid "Deferred Revenue Account"
+msgstr "حساب الإيرادات المؤجلة "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_revenue_form
+msgid "Deferred Revenue Amount"
+msgstr "مبلغ الإيرادات المؤجلة "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_revenue_form
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_revenue_model_search
+msgid "Deferred Revenue Model"
+msgstr "نموذج الإيرادات المؤجلة "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_revenue_form
+msgid "Deferred Revenue Model name"
+msgstr "اسم نموذج الإيرادات المؤجلة "
+
+#. module: account_asset_deferred
+#: model:ir.actions.act_window,name:account_asset_deferred.action_account_revenue_model_form
+#: model:ir.ui.menu,name:account_asset_deferred.menu_action_account_revenue_model_recognition
+msgid "Deferred Revenue Models"
+msgstr "نماذج الإيرادات المؤجلة "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_form_asset_inherit
+msgid "Deferred Revenue Options"
+msgstr "خيارات الإيرادات المؤجلة "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_revenue_form
+msgid "Deferred Revenue name"
+msgstr "اسم الإيرادات المؤجلة "
+
+#. module: account_asset_deferred
+#: model:ir.actions.act_window,name:account_asset_deferred.action_account_revenue_form
+#: model:ir.ui.menu,name:account_asset_deferred.menu_action_account_revenue_recognition
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_sale_tree
+msgid "Deferred Revenues"
+msgstr "الإيرادات المؤجلة "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_model_sale_tree
+msgid "Deferred Revenues Models"
+msgstr "نماذج الإيرادات المؤجلة "
+
+#. module: account_asset_deferred
+#. odoo-python
+#: code:addons/account_asset_deferred/models/account_asset.py:0
+msgid "Deferred expense"
+msgstr "النفقة المؤجلة "
+
+#. module: account_asset_deferred
+#. odoo-python
+#: code:addons/account_asset_deferred/models/account_asset.py:0
+msgid "Deferred expense created"
+msgstr "تم إنشاء نفقة مؤجلة "
+
+#. module: account_asset_deferred
+#. odoo-python
+#: code:addons/account_asset_deferred/models/account_asset.py:0
+msgid "Deferred revenue"
+msgstr "الإيرادات المؤجلة "
+
+#. module: account_asset_deferred
+#. odoo-python
+#: code:addons/account_asset_deferred/models/account_asset.py:0
+msgid "Deferred revenue created"
+msgstr "تم إنشاء الإيرادات المؤجلة "
+
+#. module: account_asset_deferred
+#: model:ir.model.fields,field_description:account_asset_deferred.field_account_account__display_name
+#: model:ir.model.fields,field_description:account_asset_deferred.field_account_asset__display_name
+#: model:ir.model.fields,field_description:account_asset_deferred.field_account_asset_report_handler__display_name
+#: model:ir.model.fields,field_description:account_asset_deferred.field_account_move__display_name
+#: model:ir.model.fields,field_description:account_asset_deferred.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:account_asset_deferred.field_asset_modify__display_name
+msgid "Display Name"
+msgstr "اسم العرض "
+
+#. module: account_asset_deferred
+#. odoo-python
+#: code:addons/account_asset_deferred/models/account_move.py:0
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_expense_form
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_expense_tree
+msgid "Expense"
+msgstr "النفقة "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_expense_form
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_model_expense_tree
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_expense_model_search
+msgid "Expense Account"
+msgstr "حساب النفقات "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_expense_form
+msgid "Expense Board"
+msgstr "لوحة النفقات "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_expense_form
+msgid "Expense Date"
+msgstr "تاريخ النفقات "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_expense_form
+msgid "Expense Lines"
+msgstr "بنود النفقات "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_model_expense_tree
+msgid "Expense Name"
+msgstr "اسم النفقة "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_expense_form
+msgid "Expense Recognition"
+msgstr "إثبات النفقة "
+
+#. module: account_asset_deferred
+#: model:ir.model.fields,field_description:account_asset_deferred.field_account_account__id
+#: model:ir.model.fields,field_description:account_asset_deferred.field_account_asset__id
+#: model:ir.model.fields,field_description:account_asset_deferred.field_account_asset_report_handler__id
+#: model:ir.model.fields,field_description:account_asset_deferred.field_account_move__id
+#: model:ir.model.fields,field_description:account_asset_deferred.field_account_move_line__id
+#: model:ir.model.fields,field_description:account_asset_deferred.field_asset_modify__id
+msgid "ID"
+msgstr "المُعرف"
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_expense_model_search
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_revenue_model_search
+msgid "Journal"
+msgstr "اليومية "
+
+#. module: account_asset_deferred
+#: model:ir.model,name:account_asset_deferred.model_account_move
+msgid "Journal Entry"
+msgstr "قيد اليومية"
+
+#. module: account_asset_deferred
+#: model:ir.model,name:account_asset_deferred.model_account_move_line
+msgid "Journal Item"
+msgstr "عنصر اليومية"
+
+#. module: account_asset_deferred
+#: model:ir.model.fields,help:account_asset_deferred.field_account_bank_statement_line__linked_asset_type
+#: model:ir.model.fields,help:account_asset_deferred.field_account_move__linked_asset_type
+msgid ""
+"Kind of the records this entry created, for the label of its button (Odoo "
+"16)."
+msgstr "نوع السجلات التي أنشأها هذا القيد، لعنوان زره (أودو 16)."
+
+#. module: account_asset_deferred
+#: model:ir.model.fields,field_description:account_asset_deferred.field_account_bank_statement_line__linked_asset_type
+#: model:ir.model.fields,field_description:account_asset_deferred.field_account_move__linked_asset_type
+msgid "Linked Asset Type"
+msgstr "مرتبط أصل اكتب"
+
+#. module: account_asset_deferred
+#: model:ir.ui.menu,name:account_asset_deferred.menu_finance_config_management
+msgid "Management"
+msgstr "الإدارة"
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_form_asset_inherit
+msgid "Model"
+msgstr "نموذج "
+
+#. module: account_asset_deferred
+#: model:ir.model,name:account_asset_deferred.model_asset_modify
+msgid "Modify Asset"
+msgstr "تعديل الأصل"
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_expense_form
+msgid "Modify Expense"
+msgstr "تعديل النفقة "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_revenue_form
+msgid "Modify Revenue"
+msgstr "تعديل الإيرادات "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_expense_form
+msgid "Next Period Expense"
+msgstr "نفقة الفترة التالية "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_revenue_form
+msgid "Next Period Revenue"
+msgstr "إيرادات الفترة التالية "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_model_expense_tree
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_model_sale_tree
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_revenue_form
+msgid "Number of Recognitions"
+msgstr "عدد الإثباتات "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_model_expense_tree
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_model_sale_tree
+msgid "Period length"
+msgstr "طول المدة "
+
+#. module: account_asset_deferred
+#: model:ir.model.fields.selection,name:account_asset_deferred.selection__account_asset__asset_type__purchase
+msgid "Purchase: Asset"
+msgstr "المشتريات: الأصل "
+
+#. module: account_asset_deferred
+#. odoo-python
+#: code:addons/account_asset_deferred/wizard/asset_modify.py:0
+msgid "Re-evaluate"
+msgstr "إعادة التقييم"
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_revenue_form
+msgid "Recognition Values"
+msgstr "قيم الإثبات "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_expense_form
+msgid "Related Expenses"
+msgstr "النفقات ذات الصلة "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_revenue_form
+msgid "Related Sales"
+msgstr "المبيعات ذات الصلة "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_revenue_form
+msgid "Residual Amount to Recognize"
+msgstr "المبلغ المتبقي لإثباته "
+
+#. module: account_asset_deferred
+#. odoo-python
+#: code:addons/account_asset_deferred/models/account_move.py:0
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_revenue_form
+msgid "Revenue"
+msgstr "الإيرادات "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_model_sale_tree
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_revenue_form
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_revenue_model_search
+msgid "Revenue Account"
+msgstr "حساب الإيرادات "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_revenue_form
+msgid "Revenue Board"
+msgstr "لوحة الإيرادات "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_revenue_form
+msgid "Revenue Date"
+msgstr "تاريخ الإيرادات "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_revenue_form
+msgid "Revenue Lines"
+msgstr "بنود الإيرادات "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_model_sale_tree
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_sale_tree
+msgid "Revenue Name"
+msgstr "اسم الإيرادات "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_revenue_form
+msgid "Revenue Recognition"
+msgstr "إثبات الإيرادات"
+
+#. module: account_asset_deferred
+#: model:ir.model.fields.selection,name:account_asset_deferred.selection__account_asset__asset_type__sale
+msgid "Sale: Revenue Recognition"
+msgstr "البيع: إثبات الإيراد"
+
+#. module: account_asset_deferred
+#. odoo-python
+#: code:addons/account_asset_deferred/models/account_move.py:0
+msgid "Turn as a deferred expense"
+msgstr "التحويل كنفقة مؤجلة "
+
+#. module: account_asset_deferred
+#. odoo-python
+#: code:addons/account_asset_deferred/models/account_move.py:0
+msgid "Turn as a deferred revenue"
+msgstr "التحويل كإيراد مؤجل "
+
+#. module: account_asset_deferred
+#: model:ir.model.fields,help:account_asset_deferred.field_account_account__asset_type
+msgid ""
+"What a journal item on this account creates when the account automates it."
+msgstr "ما ينشئه بند اليومية على هذا الحساب عند أتمتة الحساب له."
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_revenue_form
+msgid "e.g. Annual Subscription"
+msgstr "مثال: الاشتراك السنوي "
+
+#. module: account_asset_deferred
+#: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_expense_form
+msgid "e.g. Annually Paid Insurance"
+msgstr "مثال: تأمين مدفوع سنوياً "

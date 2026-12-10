@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Part of Yousef Al Sabbah's Odoo addons. MIT licence: see the LICENSE file for full copyright and licensing details. -->
+<odoo>
+
+    <!-- Deferred expenses and their models, as Odoo 16 showed them (account_asset, account_deferred_expense.xml). -->
+
+    <record model="ir.ui.view" id="view_account_asset_expense_tree">
+        <field name="name">account.asset.expense.list</field>
+        <field name="model">account.asset</field>
+        <field name="arch" type="xml">
+            <list string="Deferred Expenses" decoration-info="(state == 'draft')" decoration-muted="(state == 'close')" sample="1">
+                <field name="name" string="Expense"/>
+                <field name="acquisition_date"/>
+                <field name="book_value"/>
+                <field name="value_residual" widget="monetary"/>
+                <field name="currency_id" groups="base.group_multi_currency"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_account_asset_model_expense_tree">
+        <field name="name">account.asset.model.expense.list</field>
+        <field name="model">account.asset</field>
+        <field name="arch" type="xml">
+            <list string="Deferred Expenses Models">
+                <field name="name" string="Expense Name"/>
+                <field name="account_depreciation_id" string="Deferred Expense Account"/>
+                <field name="account_depreciation_expense_id" string="Expense Account"/>
+                <field name="method_number" string="Number of Recognitions"/>
+                <field name="method_period" string="Period length"/>
+                <field name="company_id" column_invisible="True"/>
+                <field name="state" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_account_expense_model_search" model="ir.ui.view">
+        <field name="name">account.asset.expense.model.search</field>
+        <field name="model">account.asset</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <search string="Deferred Expense Model">
+                <field name="name"/>
+                <group>
+                    <filter string="Deferred Expense Account" name="account_depreciation_id" domain="[]" context="{'group_by': 'account_depreciation_id'}"/>
+                    <filter string="Expense Account" name="account_depreciation_expense_id" domain="[]" context="{'group_by': 'account_depreciation_expense_id'}"/>
+                    <filter string="Journal" name="journal_id" domain="[]" context="{'group_by': 'journal_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- The deferred revenue form with the expense labels, as in Odoo 16. -->
+    <record model="ir.ui.view" id="view_account_asset_expense_form">
+        <field name="name">account.asset.expense.form</field>
+        <field name="model">account.asset</field>
+        <field name="inherit_id" ref="view_account_asset_revenue_form"/>
+        <field name="mode">primary</field>
+        <field name="arch" type="xml">
+            <xpath expr="/form" position="attributes">
+                <attribute name="string">Expense Recognition</attribute>
+            </xpath>
+            <xpath expr="//page[@name='main_page']" position="attributes">
+                <attribute name="string">Expense</attribute>
+            </xpath>
+            <xpath expr="//button[@name='compute_depreciation_board']" position="attributes">
+                <attribute name="string">Compute Expense</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_asset_modify']" position="attributes">
+                <attribute name="string">Modify Expense</attribute>
+            </xpath>
+            <xpath expr="//page[@name='related_items']" position="attributes">
+                <attribute name="string">Related Expenses</attribute>
+            </xpath>
+            <xpath expr="//label[@name='name_label']" position="attributes">
+                <attribute name="string">Deferred Expense name</attribute>
+            </xpath>
+            <xpath expr="//label[@name='model_name_label']" position="attributes">
+                <attribute name="string">Deferred Expense Model name</attribute>
+            </xpath>
+            <field name="name" position="attributes">
+                <attribute name="placeholder">e.g. Annually Paid Insurance</attribute>
+            </field>
+            <xpath expr="//sheet/group/group/field[@name='account_depreciation_expense_id']" position="attributes">
+                <attribute name="string">Expense Account</attribute>
+                <attribute name="help">Account used to recognize the expense</attribute>
+                <attribute name="domain">[('account_type', 'in', ('expense', 'expense_direct_cost'))]</attribute>
+                <attribute name="context">{'default_account_type': 'expense', 'account_type_domain': [('account_type', 'in', ('expense', 'expense_direct_cost'))]}</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group/field[@name='account_depreciation_id']" position="attributes">
+                <attribute name="string">Deferred Expense Account</attribute>
+                <attribute name="help">Account used to record the deferred expense</attribute>
+                <attribute name="domain">[('account_type', 'in', ('asset_current', 'asset_prepayments'))]</attribute>
+                <attribute name="context">{'default_account_type': 'asset_current', 'account_type_domain': [('account_type', 'in', ('asset_current', 'asset_prepayments'))]}</attribute>
+            </xpath>
+            <xpath expr="//notebook/page/group/group//field[@name='account_depreciation_expense_id']" position="attributes">
+                <attribute name="string">Expense Account</attribute>
+                <attribute name="help">Account used to recognize the expense</attribute>
+                <attribute name="domain">[('account_type', 'in', ('expense', 'expense_direct_cost'))]</attribute>
+                <attribute name="context">{'default_account_type': 'expense', 'account_type_domain': [('account_type', 'in', ('expense', 'expense_direct_cost'))]}</attribute>
+            </xpath>
+            <xpath expr="//notebook/page/group/group//field[@name='account_depreciation_id']" position="attributes">
+                <attribute name="string">Deferred Expense Account</attribute>
+                <attribute name="help">Account used to record the deferred expense</attribute>
+                <attribute name="domain">[('account_type', 'in', ('asset_current', 'asset_prepayments'))]</attribute>
+                <attribute name="context">{'default_account_type': 'asset_current', 'account_type_domain': [('account_type', 'in', ('asset_current', 'asset_prepayments'))]}</attribute>
+            </xpath>
+            <field name="book_value" position="attributes">
+                <attribute name="string">Deferred Expense Amount</attribute>
+            </field>
+            <field name="model_id" position="attributes">
+                <attribute name="string">Deferred Expense Model</attribute>
+                <attribute name="domain">[('state', '=', 'model'), ('account_asset_id.account_type', '=?', account_type), ('asset_type', '=', 'expense')]</attribute>
+                <attribute name="context">{'default_state': 'model', 'default_asset_type': 'expense', 'asset_type': 'expense', 'default_account_depreciation_id': account_depreciation_id, 'default_account_depreciation_expense_id': account_depreciation_expense_id}</attribute>
+            </field>
+            <xpath expr="//page[@name='depreciation_board']" position="attributes">
+                <attribute name="string">Expense Board</attribute>
+            </xpath>
+            <xpath expr="//field[@name='depreciation_move_ids']/list" position="attributes">
+                <attribute name="string">Expense Lines</attribute>
+            </xpath>
+            <xpath expr="//field[@name='depreciation_move_ids']//field[@name='date']" position="attributes">
+                <attribute name="string">Expense Date</attribute>
+            </xpath>
+            <xpath expr="//field[@name='depreciation_move_ids']//field[@name='asset_depreciated_value']" position="attributes">
+                <attribute name="string">Cumulative Expense</attribute>
+            </xpath>
+            <xpath expr="//field[@name='depreciation_move_ids']//field[@name='depreciation_value']" position="attributes">
+                <attribute name="string">Expense</attribute>
+            </xpath>
+            <xpath expr="//field[@name='depreciation_move_ids']//field[@name='asset_remaining_value']" position="attributes">
+                <attribute name="string">Next Period Expense</attribute>
+            </xpath>
+            <field name="original_move_line_ids" position="attributes">
+                <attribute name="domain">[
+                    ('parent_state', '=', 'posted'),
+                    ('credit', '=', '0'),
+                    ('company_id', '=', company_id),
+                    ('account_id.account_type', 'in', ('asset_current', 'asset_prepayments'))
+                ]</attribute>
+            </field>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_account_expense_form">
+        <field name="name">Deferred Expenses</field>
+        <field name="res_model">account.asset</field>
+        <field name="path">deferred-expenses</field>
+        <field name="domain">[('asset_type', '=', 'expense'), ('state', '!=', 'model'), ('parent_id', '=', False)]</field>
+        <field name="context">{'asset_type': 'expense', 'default_asset_type': 'expense'}</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_account_asset_expense_tree')}),
+            (0, 0, {'view_mode': 'kanban'}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_account_asset_expense_form')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create new deferred expense
+            </p>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_account_expense_model_form">
+        <field name="name">Deferred Expense Models</field>
+        <field name="res_model">account.asset</field>
+        <field name="path">deferred-expense-models</field>
+        <field name="domain">[('asset_type', '=', 'expense'), ('state', '=', 'model')]</field>
+        <field name="context">{'asset_type': 'expense', 'default_asset_type': 'expense', 'default_state': 'model'}</field>
+        <field name="search_view_id" ref="view_account_expense_model_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_account_asset_model_expense_tree')}),
+            (0, 0, {'view_mode': 'kanban'}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_account_asset_expense_form')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create new deferred expense model
+            </p>
+        </field>
+    </record>
+
+    <menuitem parent="accountant.account_assets_liabilities_menu" id="menu_action_account_expense_recognition" action="action_account_expense_form" sequence="63" groups="account.group_account_readonly"/>
+    <menuitem parent="menu_finance_config_management" id="menu_action_account_expense_model_recognition" sequence="30" action="action_account_expense_model_form" groups="account.group_account_readonly"/>
+
+</odoo>

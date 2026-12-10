@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Part of Yousef Al Sabbah's Odoo addons. MIT licence: see the LICENSE file for full copyright and licensing details. -->
+<odoo>
+
+    <!-- The account's Automation tab, as in Odoo 16: Asset, Deferred Revenue or Deferred Expense options. -->
+    <record id="view_account_form_asset_inherit" model="ir.ui.view">
+        <field name="name">account.account.form.deferred</field>
+        <field name="model">account.account</field>
+        <field name="inherit_id" ref="account_asset.view_account_form_asset_inherit"/>
+        <field name="arch" type="xml">
+            <field name="can_create_asset" position="before">
+                <separator string="Asset Options" invisible="asset_type != 'purchase'"/>
+                <separator string="Deferred Revenue Options" invisible="asset_type != 'sale'"/>
+                <separator string="Deferred Expense Options" invisible="asset_type != 'expense'"/>
+                <field name="asset_type" invisible="1"/>
+            </field>
+            <xpath expr="//label[@for='create_asset']" position="attributes">
+                <attribute name="invisible">asset_type != 'purchase'</attribute>
+            </xpath>
+            <xpath expr="//label[@for='create_asset']" position="after">
+                <label for="create_asset" string="Automate Deferred Revenue" invisible="asset_type != 'sale'"/>
+                <label for="create_asset" string="Automate Deferred Expense" invisible="asset_type != 'expense'"/>
+            </xpath>
+            <field name="multiple_assets_per_line" position="attributes">
+                <attribute name="invisible">not can_create_asset or create_asset == 'no' or asset_type != 'purchase'</attribute>
+            </field>
+            <field name="asset_model_ids" position="attributes">
+                <attribute name="domain">[('state', '=', 'model'), ('asset_type', '=', asset_type)]</attribute>
+                <attribute name="context">{
+                    'default_state': 'model',
+                    'form_view_ref': form_view_ref,
+                    'default_asset_type': asset_type,
+                    'asset_type': asset_type,
+                    'default_account_depreciation_id': id,
+                }</attribute>
+                <attribute name="string">Model</attribute>
+            </field>
+        </field>
+    </record>
+
+</odoo>

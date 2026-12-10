@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Part of Yousef Al Sabbah's Odoo addons. MIT licence: see the LICENSE file for full copyright and licensing details. -->
+<odoo>
+
+    <!-- The bill's button says Def. Expenses or Def. Revenues, as in Odoo 16, when it created deferrals. -->
+    <record id="view_move_form_asset_inherit" model="ir.ui.view">
+        <field name="name">account.move.form.deferred</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account_asset.view_move_form_asset_inherit"/>
+        <field name="arch" type="xml">
+            <field name="count_asset" position="after">
+                <field name="linked_asset_type" invisible="1"/>
+            </field>
+            <xpath expr="//button[@name='action_open_asset_ids'][1]" position="attributes">
+                <attribute name="invisible">count_asset == 0 or draft_asset_exists or linked_asset_type in ('expense', 'sale')</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_open_asset_ids'][2]" position="attributes">
+                <attribute name="invisible">count_asset == 0 or not draft_asset_exists or linked_asset_type in ('expense', 'sale')</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_open_asset_ids'][2]" position="after">
+                <button name="action_open_asset_ids" type="object" class="oe_stat_button" icon="fa-id-card-o"
+                        invisible="count_asset == 0 or draft_asset_exists or linked_asset_type != 'expense'">
+                    <field string="Def. Expenses" name="count_asset" widget="statinfo"/>
+                </button>
+                <button name="action_open_asset_ids" type="object" class="oe_stat_button text-danger" icon="fa-id-card-o"
+                        invisible="count_asset == 0 or not draft_asset_exists or linked_asset_type != 'expense'">
+                    <field string="Def. Expenses" name="count_asset" widget="statinfo"/>
+                </button>
+                <button name="action_open_asset_ids" type="object" class="oe_stat_button" icon="fa-id-card-o"
+                        invisible="count_asset == 0 or draft_asset_exists or linked_asset_type != 'sale'">
+                    <field string="Def. Revenues" name="count_asset" widget="statinfo"/>
+                </button>
+                <button name="action_open_asset_ids" type="object" class="oe_stat_button text-danger" icon="fa-id-card-o"
+                        invisible="count_asset == 0 or not draft_asset_exists or linked_asset_type != 'sale'">
+                    <field string="Def. Revenues" name="count_asset" widget="statinfo"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
