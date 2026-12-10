@@ -1,15 +1,15 @@
-# Part of Yousef Al Sabbah's Odoo addons. MIT licence: see the LICENSE file for full copyright and licensing details.
+# Part of Yousef M. Y. Al Sabbah's Odoo addons. MIT licence: see the LICENSE file for details.
 {
     "name": "Deferred Revenues and Expenses (Odoo 16 Models)",
     "summary": "Deferred Expense Models, Deferred Revenue Models, Deferred Expenses and Deferred Revenues, as in "
     "Odoo 16: each prepaid or deferred revenue account recognised by its own model",
     "version": "18.0.1.0.0",
     "category": "Accounting/Accounting",
-    "author": "Sudoo.sh, Yousef Al Sabbah",
+    "author": "Sudoo.sh, Yousef M. Y. Al Sabbah",
     "website": "https://sudoo.sh",
     "support": "support@sudoo.sh",
     "license": "Other OSI approved licence",
-    "maintainer": "Sudoo.sh, Yousef Al Sabbah",
+    "maintainer": "Sudoo.sh, Yousef M. Y. Al Sabbah",
     "depends": ["account_asset"],
     "data": [
         "views/account_asset_views.xml",

@@ -30,7 +30,7 @@ expected and what happened.
 - **Small modules**, one subject each; build on Odoo's own mechanisms rather than copying them.
 - **One file per model**, named after it; views in `views/`, tests in `tests/`.
 - Every file starts with the header
-  `# Part of Yousef Al Sabbah's Odoo addons. MIT licence: see the LICENSE file for full copyright and licensing details.`
+  `# Part of Yousef M. Y. Al Sabbah's Odoo addons. MIT licence: see the LICENSE file for details.`
   (XML and HTML: the same text in a comment).
 - Follow Odoo's guidelines: `invisible="..."` expressions (no `attrs`), translatable strings, no SQL where the ORM
   does it.
