@@ -138,4 +138,4 @@ One branch per Odoo version: `19.0` and `18.0`. Use the branch of the Odoo versi
 
 ---
 
-<sub>Copyright (c) 2026 Yousef Al Sabbah, MIT licence. Odoo is a trademark of Odoo S.A.; these apps are not affiliated with Odoo S.A.</sub>
+<sub>Copyright (c) 2026 Yousef Al Sabbah, MIT licence. Published by <a href="https://sudoo.sh">Sudoo.sh</a>; support: <a href="mailto:support@sudoo.sh">support@sudoo.sh</a>. Odoo is a trademark of Odoo S.A.; these apps are not affiliated with Odoo S.A.</sub>
