@@ -7,6 +7,7 @@ deferred expense, a current or non-current liability account a deferred revenue.
 """
 
 from odoo import api, fields, models
+from odoo.exceptions import ValidationError
 
 # Account types and what a journal item on them creates, as in Odoo 16 (account_asset, account.py).
 ASSET_TYPES_BY_ACCOUNT_TYPE = {
@@ -45,3 +46,20 @@ class AccountAccount(models.Model):
             account.asset_type = asset_type
             account.can_create_asset = bool(asset_type)
             account.form_view_ref = FORM_VIEWS.get(asset_type, FORM_VIEWS["purchase"])
+
+    @api.constrains("asset_model_ids")
+    def _check_one_deferred_model(self):
+        """
+        A prepaid or deferred revenue account takes one model, as in Odoo 16: with
+        several, each bill line would be deferred once per model.
+
+        :raises ValidationError: if such an account has more than one model
+        """
+        for account in self:
+            if account.asset_type in ("expense", "sale") and len(account.asset_model_ids) > 1:
+                raise ValidationError(
+                    self.env._(
+                        "The account %(account)s takes one Deferred Expense or Deferred Revenue Model.",
+                        account=account.display_name,
+                    )
+                )
