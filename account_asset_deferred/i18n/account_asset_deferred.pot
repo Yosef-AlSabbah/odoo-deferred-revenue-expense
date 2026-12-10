@@ -552,3 +552,11 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_expense_form
 msgid "e.g. Annually Paid Insurance"
 msgstr ""
+
+#. module: account_asset_deferred
+#: code:addons/account_asset_deferred/models/account_account.py:0
+#, python-format
+msgid ""
+"The account %(account)s takes one Deferred Expense or Deferred Revenue "
+"Model."
+msgstr ""

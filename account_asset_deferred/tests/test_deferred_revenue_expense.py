@@ -7,6 +7,7 @@ from freezegun import freeze_time
 
 from odoo import Command, fields
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
+from odoo.exceptions import ValidationError
 from odoo.tests import tagged
 
 
@@ -262,3 +263,9 @@ class TestDeferredRevenueExpense(AccountTestInvoicingCommon):
             self.assertLess(revenue.balance, 0, entry.ref)
             self.assertGreater(unearned.balance, 0, entry.ref)
         self.assertAlmostEqual(sum(entries.mapped("depreciation_value")), 1200.0)
+
+    def test_one_model_per_deferral_account(self):
+        """A prepaid account takes one Deferred Expense Model, as in Odoo 16."""
+        second = self.expense_model.copy({"name": "Insurance - 6 Months", "method_number": 6})
+        with self.assertRaises(ValidationError):
+            self.prepaid_account.asset_model_ids = [Command.link(second.id)]
