@@ -33,16 +33,6 @@ class AccountMove(models.Model):
             vals = dict(vals, amount=-vals["amount"])
         return super()._prepare_move_for_asset_depreciation(vals)
 
-    def _get_asset_depreciation_line(self):
-        """The recognition line of a deferred revenue is on its Revenue Account (an income account)."""
-        if self.asset_id.asset_type == "sale":
-            asset = self.asset_id
-            return self.line_ids.filtered(
-                lambda line: line.account_id.internal_group == "income"
-                or line.account_id == asset.account_depreciation_expense_id
-            )
-        return super()._get_asset_depreciation_line()
-
     @api.depends("line_ids.balance")
     def _compute_depreciation_value(self):
         """The recognised amount of a deferred revenue is the credit on its Revenue Account, shown positive."""

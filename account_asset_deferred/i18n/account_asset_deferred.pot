@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0+e\n"
+"Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 10:45+0000\n"
-"PO-Revision-Date: 2026-12-10 10:45+0000\n"
+"POT-Creation-Date: 2026-12-10 10:48+0000\n"
+"PO-Revision-Date: 2026-12-10 10:48+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -312,16 +312,6 @@ msgid "Deferred revenue created"
 msgstr ""
 
 #. module: account_asset_deferred
-#: model:ir.model.fields,field_description:account_asset_deferred.field_account_account__display_name
-#: model:ir.model.fields,field_description:account_asset_deferred.field_account_asset__display_name
-#: model:ir.model.fields,field_description:account_asset_deferred.field_account_asset_report_handler__display_name
-#: model:ir.model.fields,field_description:account_asset_deferred.field_account_move__display_name
-#: model:ir.model.fields,field_description:account_asset_deferred.field_account_move_line__display_name
-#: model:ir.model.fields,field_description:account_asset_deferred.field_asset_modify__display_name
-msgid "Display Name"
-msgstr ""
-
-#. module: account_asset_deferred
 #. odoo-python
 #: code:addons/account_asset_deferred/models/account_move.py:0
 #: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_asset_expense_form
@@ -362,16 +352,6 @@ msgid "Expense Recognition"
 msgstr ""
 
 #. module: account_asset_deferred
-#: model:ir.model.fields,field_description:account_asset_deferred.field_account_account__id
-#: model:ir.model.fields,field_description:account_asset_deferred.field_account_asset__id
-#: model:ir.model.fields,field_description:account_asset_deferred.field_account_asset_report_handler__id
-#: model:ir.model.fields,field_description:account_asset_deferred.field_account_move__id
-#: model:ir.model.fields,field_description:account_asset_deferred.field_account_move_line__id
-#: model:ir.model.fields,field_description:account_asset_deferred.field_asset_modify__id
-msgid "ID"
-msgstr ""
-
-#. module: account_asset_deferred
 #: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_expense_model_search
 #: model_terms:ir.ui.view,arch_db:account_asset_deferred.view_account_revenue_model_search
 msgid "Journal"
@@ -399,11 +379,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:account_asset_deferred.field_account_bank_statement_line__linked_asset_type
 #: model:ir.model.fields,field_description:account_asset_deferred.field_account_move__linked_asset_type
 msgid "Linked Asset Type"
-msgstr ""
-
-#. module: account_asset_deferred
-#: model:ir.ui.menu,name:account_asset_deferred.menu_finance_config_management
-msgid "Management"
 msgstr ""
 
 #. module: account_asset_deferred

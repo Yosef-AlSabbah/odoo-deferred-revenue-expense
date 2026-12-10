@@ -86,25 +86,25 @@
             <xpath expr="//sheet/group/group/field[@name='account_depreciation_expense_id']" position="attributes">
                 <attribute name="string">Expense Account</attribute>
                 <attribute name="help">Account used to recognize the expense</attribute>
-                <attribute name="domain">[('account_type', 'in', ('expense', 'expense_direct_cost'))]</attribute>
+                <attribute name="domain">[('account_type', 'in', ('expense', 'expense_direct_cost')), ('deprecated', '=', False)]</attribute>
                 <attribute name="context">{'default_account_type': 'expense', 'account_type_domain': [('account_type', 'in', ('expense', 'expense_direct_cost'))]}</attribute>
             </xpath>
             <xpath expr="//sheet/group/group/field[@name='account_depreciation_id']" position="attributes">
                 <attribute name="string">Deferred Expense Account</attribute>
                 <attribute name="help">Account used to record the deferred expense</attribute>
-                <attribute name="domain">[('account_type', 'in', ('asset_current', 'asset_prepayments'))]</attribute>
+                <attribute name="domain">[('account_type', 'in', ('asset_current', 'asset_prepayments')), ('deprecated', '=', False)]</attribute>
                 <attribute name="context">{'default_account_type': 'asset_current', 'account_type_domain': [('account_type', 'in', ('asset_current', 'asset_prepayments'))]}</attribute>
             </xpath>
             <xpath expr="//notebook/page/group/group//field[@name='account_depreciation_expense_id']" position="attributes">
                 <attribute name="string">Expense Account</attribute>
                 <attribute name="help">Account used to recognize the expense</attribute>
-                <attribute name="domain">[('account_type', 'in', ('expense', 'expense_direct_cost'))]</attribute>
+                <attribute name="domain">[('account_type', 'in', ('expense', 'expense_direct_cost')), ('deprecated', '=', False)]</attribute>
                 <attribute name="context">{'default_account_type': 'expense', 'account_type_domain': [('account_type', 'in', ('expense', 'expense_direct_cost'))]}</attribute>
             </xpath>
             <xpath expr="//notebook/page/group/group//field[@name='account_depreciation_id']" position="attributes">
                 <attribute name="string">Deferred Expense Account</attribute>
                 <attribute name="help">Account used to record the deferred expense</attribute>
-                <attribute name="domain">[('account_type', 'in', ('asset_current', 'asset_prepayments'))]</attribute>
+                <attribute name="domain">[('account_type', 'in', ('asset_current', 'asset_prepayments')), ('deprecated', '=', False)]</attribute>
                 <attribute name="context">{'default_account_type': 'asset_current', 'account_type_domain': [('account_type', 'in', ('asset_current', 'asset_prepayments'))]}</attribute>
             </xpath>
             <field name="book_value" position="attributes">
@@ -179,7 +179,7 @@
         </field>
     </record>
 
-    <menuitem parent="accountant.account_assets_liabilities_menu" id="menu_action_account_expense_recognition" action="action_account_expense_form" sequence="63" groups="account.group_account_readonly"/>
-    <menuitem parent="menu_finance_config_management" id="menu_action_account_expense_model_recognition" sequence="30" action="action_account_expense_model_form" groups="account.group_account_readonly"/>
+    <menuitem parent="account.menu_finance_entries" id="menu_action_account_expense_recognition" action="action_account_expense_form" sequence="63" groups="account.group_account_readonly"/>
+    <menuitem parent="account.account_management_menu" id="menu_action_account_expense_model_recognition" sequence="3" action="action_account_expense_model_form" groups="account.group_account_readonly"/>
 
 </odoo>

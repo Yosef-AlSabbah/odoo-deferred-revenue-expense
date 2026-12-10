@@ -28,12 +28,4 @@
         </field>
     </record>
 
-
-    <!-- Odoo 16 grouped the asset and deferral models under Configuration > Management. -->
-    <menuitem id="menu_finance_config_management" name="Management" parent="account.menu_finance_configuration" sequence="15" groups="account.group_account_readonly"/>
-    <record id="account_asset.menu_action_account_asset_model_form" model="ir.ui.menu">
-        <field name="parent_id" ref="menu_finance_config_management"/>
-        <field name="sequence">10</field>
-    </record>
-
 </odoo>

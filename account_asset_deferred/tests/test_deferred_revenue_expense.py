@@ -204,18 +204,13 @@ class TestDeferredRevenueExpense(AccountTestInvoicingCommon):
 
     def test_models_under_management_menu(self):
         """Configuration > Management lists Asset, Deferred Revenue and Deferred Expense Models, in that order."""
-        asset_models = self.env.ref("account_asset.menu_action_account_asset_model_form")
-        self.assertEqual(asset_models.name, "Asset Models")
-        management = self.env.ref("account_asset_deferred.menu_finance_config_management")
-        self.assertEqual(management.parent_id, self.env.ref("account.menu_finance_configuration"))
-        self.assertEqual(
-            management.child_id.sorted("sequence").mapped("action"),
-            [
-                self.env.ref("account_asset.action_account_asset_model_form"),
-                self.env.ref("account_asset_deferred.action_account_revenue_model_form"),
-                self.env.ref("account_asset_deferred.action_account_expense_model_form"),
-            ],
-        )
+        models = [
+            self.env.ref("account_asset.action_account_asset_model_form"),
+            self.env.ref("account_asset_deferred.action_account_revenue_model_form"),
+            self.env.ref("account_asset_deferred.action_account_expense_model_form"),
+        ]
+        menus = self.env.ref("account.account_management_menu").child_id.sorted(lambda menu: (menu.sequence, menu.id))
+        self.assertEqual([menu.action for menu in menus if menu.action in models], models)
 
     def test_chatter_says_deferred_expense(self):
         """The chatter says "Deferred expense created", on the record and on its bill, as in Odoo 16."""

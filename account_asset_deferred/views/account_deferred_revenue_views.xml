@@ -119,25 +119,25 @@
             <xpath expr="//sheet/group/group/field[@name='account_depreciation_expense_id']" position="attributes">
                 <attribute name="string">Revenue Account</attribute>
                 <attribute name="help">Account used to recognize the revenue</attribute>
-                <attribute name="domain">[('account_type', 'in', ('income', 'income_other'))]</attribute>
+                <attribute name="domain">[('account_type', 'in', ('income', 'income_other')), ('deprecated', '=', False)]</attribute>
                 <attribute name="context">{'default_account_type': 'income', 'account_type_domain': [('account_type', 'in', ('income', 'income_other'))]}</attribute>
             </xpath>
             <xpath expr="//sheet/group/group/field[@name='account_depreciation_id']" position="attributes">
                 <attribute name="string">Deferred Revenue Account</attribute>
                 <attribute name="help">Account used to record the deferred income</attribute>
-                <attribute name="domain">[('account_type', '=', 'liability_current')]</attribute>
+                <attribute name="domain">[('account_type', '=', 'liability_current'), ('deprecated', '=', False)]</attribute>
                 <attribute name="context">{'default_account_type': 'liability_current', 'account_type_domain': [('account_type', '=', 'liability_current')]}</attribute>
             </xpath>
             <xpath expr="//notebook/page/group/group//field[@name='account_depreciation_expense_id']" position="attributes">
                 <attribute name="string">Revenue Account</attribute>
                 <attribute name="help">Account used to recognize the revenue</attribute>
-                <attribute name="domain">[('account_type', 'in', ('income', 'income_other'))]</attribute>
+                <attribute name="domain">[('account_type', 'in', ('income', 'income_other')), ('deprecated', '=', False)]</attribute>
                 <attribute name="context">{'default_account_type': 'income', 'account_type_domain': [('account_type', 'in', ('income', 'income_other'))]}</attribute>
             </xpath>
             <xpath expr="//notebook/page/group/group//field[@name='account_depreciation_id']" position="attributes">
                 <attribute name="string">Deferred Revenue Account</attribute>
                 <attribute name="help">Account used to record the deferred income</attribute>
-                <attribute name="domain">[('account_type', '=', 'liability_current')]</attribute>
+                <attribute name="domain">[('account_type', '=', 'liability_current'), ('deprecated', '=', False)]</attribute>
                 <attribute name="context">{'default_account_type': 'liability_current', 'account_type_domain': [('account_type', '=', 'liability_current')]}</attribute>
             </xpath>
             <xpath expr="//label[@for='method_number']" position="attributes">
@@ -222,7 +222,7 @@
     </record>
 
     <!-- Next to Assets and Asset Models, where Odoo 19 keeps them (Odoo 16: Management). -->
-    <menuitem parent="accountant.account_assets_liabilities_menu" id="menu_action_account_revenue_recognition" action="action_account_revenue_form" sequence="62" groups="account.group_account_readonly"/>
-    <menuitem parent="menu_finance_config_management" id="menu_action_account_revenue_model_recognition" sequence="20" action="action_account_revenue_model_form" groups="account.group_account_readonly"/>
+    <menuitem parent="account.menu_finance_entries" id="menu_action_account_revenue_recognition" action="action_account_revenue_form" sequence="62" groups="account.group_account_readonly"/>
+    <menuitem parent="account.account_management_menu" id="menu_action_account_revenue_model_recognition" sequence="2" action="action_account_revenue_model_form" groups="account.group_account_readonly"/>
 
 </odoo>
